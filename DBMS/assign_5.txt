@@ -1,0 +1,144 @@
+mysql> CREATE DATABASE irfanDB;
+Query OK, 1 row affected (0.11 sec)
+mysql> USE irfanDB;
+Database changed
+mysql> CREATE TABLE customer(
+-> customer_id INT PRIMARY KEY,
+-> customer_name VARCHAR(50),
+-> city VARCHAR(30)
+-> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 4
+mysql> CREATE TABLE customer( customer_id INT PRIMARY KEY, customer_name VARCHAR(50), city VARCHAR(30));
+Query OK, 0 rows affected (0.49 sec)
+mysql> CREATE TABLE product(
+-> product_id INT PRIMARY KEY,
+-> product_name VARCHAR(50),
+-> price DECIMAL(10,2));
+Query OK, 0 rows affected (0.34 sec)
+mysql> CREATE TABLE orders(
+-> order_id INT PRIMARY KEY,
+-> customer_id INT,
+-> product_id INT,
+-> quantity INT,
+-> FOREIGN KEY(customer_id) REFERENCES customer(customer_id),
+-> FOREIGN KEY(product_id) REFERENCES product(product_id));
+Query OK, 0 rows affected (0.59 sec)
+mysql> INSERT INTO customer VALUES
+-> (1,'zeeshan','Pune'),
+-> (2,'irfan','pune'),
+-> (3,'vivek','pune');
+Query OK, 3 rows affected (0.08 sec)
+Records: 3 Duplicates: 0 Warnings: 0
+mysql> INSERT INTO product VALUES
+-> (101,'Laptop',70000),
+-> (102,'Headphones',20000),
+-> (103,'Mobile',35000);
+Query OK, 3 rows affected (0.07 sec)
+Records: 3 Duplicates: 0 Warnings: 0
+mysql> INSERT INTO orders VALUES
+-> (1001,1,101,1),
+-> (1002,2,102,2),
+-> (1003,1,103,3);
+Query OK, 3 rows affected (0.08 sec)
+Records: 3 Duplicates: 0 Warnings: 0
+Inner Join
+mysql> SELECT customer_name, product_name, quantity
+-> FROM orders
+-> INNER JOIN customer ON orders.customer_id=customer.customer_id
+-> INNER JOIN product ON orders.product_id=product.product_id;
++---------------+--------------+----------+
+| customer_name | product_name | quantity |
++---------------+--------------+----------+
+| zeeshan | Laptop | 1 |
+| irfan | Headphones | 2 |
+| zeeshan | Mobile | 3 |
++---------------+--------------+----------+
+3 rows in set (0.00 sec)
+Left Join
+mysql> SELECT customer_name,order_id,product_name
+-> FROM customer
+-> LEFT JOIN orders ON customer.customer_id=orders.customer_id
+-> LEFT JOIN product ON orders.product_id=product.product_id;
++---------------+----------+--------------+
+| customer_name | order_id | product_name |
++---------------+----------+--------------+
+| zeeshan | 1001 | Laptop |
+| zeeshan | 1003 | Mobile |
+| irfan | 1002 | Headphones |
+| vivek | NULL | NULL |
++---------------+----------+--------------+
+4 rows in set (0.00 sec)
+Right join
+mysql> SELECT product_name,customer_name
+-> FROM orders
+-> RIGHT JOIN product ON orders.product_id=product.product_id
+-> LEFT JOIN customer ON orders.customer_id=customer.customer_id;
++--------------+---------------+
+| product_name | customer_name |
++--------------+---------------+
+| Laptop | zeeshan |
+| Headphones | irfan |
+| Mobile | zeeshan |
++--------------+---------------+
+3 rows in set (0.00 sec)
+Full Outer Join
+mysql> SELECT customer_name,product_name
+-> FROM customer
+-> FULL OUTER JOIN orders
+-> ON customer.customer_id= orders.customer_id
+-> FULL OUTER JOIN product
+-> ON orders.product_id = product.product_id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'OUTER JOIN orders
+ON customer.customer_id= orders.customer_id
+FULL OUTER JOIN pr' at line 3
+Cross Join
+mysql> SELECT customer_name,product_name
+-> FROM customer
+-> CROSS JOIN product;
++---------------+--------------+
+| customer_name | product_name |
++---------------+--------------+
+| vivek | Laptop |
+| irfan | Laptop |
+| zeeshan | Laptop |
+| vivek | Headphones |
+| irfan | Headphones |
+| zeeshan | Headphones |
+| vivek | Mobile |
+| irfan | Mobile |
+| zeeshan | Mobile |
++---------------+--------------+
+9 rows in set (0.00 sec)
+mysql> SELECT A.customer_name AS
+-> customer1,B.customer_name AS customer2,
+-> A.city
+-> FROM customer A
+-> JOIN customer B
+-> ON A.city=B.city
+-> AND A.customer_id<>B.customer_id;
+Empty set (0.00 sec)
+View
+mysql> CREATE VIEW order_details_view AS
+-> SELECT order_id, customer_name,product_name,quantity,price,
+-> (quantity*price)AS total_amount
+-> FROM orders
+-> JOIN customer ON orders.customer_id=customer.customer_id
+-> JOIN product ON orders.product_id=product.roduct_id;
+ERROR 1054 (42S22): Unknown column 'product.roduct_id' in 'on clause'
+mysql> CREATE VIEW order_details_view AS SELECT order_id, customer_name,product_name,quantity,price, (quantity*price)AS total_amount FROM orders JOIN customer ON orders.customer_id=customer.customer_id JOIN product ON orders.product_id=product.roduct_id;;
+ERROR 1054 (42S22): Unknown column 'product.roduct_id' in 'on clause'
+ERROR:
+No query specified
+mysql> CREATE VIEW order_details_view AS SELECT order_id, customer_name,product_name,quantity,price, (quantity*price)AS total_amount FROM orders JOIN customer ON orders.customer_id=customer.customer_id JOIN product ON orders.product_id=product.product_id;
+Query OK, 0 rows affected (0.10 sec)
+mysql> show tables;
++--------------------+
+| Tables_in_irfanDB |
++--------------------+
+| customer |
+| order_details_view |
+| orders |
+| product |
++--------------------+
+4 rows in set (0.01 sec)
+mysql>

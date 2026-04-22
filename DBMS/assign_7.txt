@@ -1,0 +1,129 @@
+CREATE TABLE emp (
+emp_id NUMBER,
+emp_name VARCHAR2(50),
+salary NUMBER
+)
+Table EMP created.
+Elapsed: 00:00:00.011
+SQL> INSERT INTO emp VALUES (1, 'Aman', 40000)
+1 row inserted.
+Elapsed: 00:00:00.010
+SQL> INSERT INTO emp VALUES (2, 'Neha', 72000)
+1 row inserted.
+Elapsed: 00:00:00.002
+SQL> INSERT INTO emp VALUES (3, 'Karan', 51000)
+1 row inserted.
+Elapsed: 00:00:00.002
+SQL> INSERT INTO emp VALUES (4, 'Isha', 48000)
+1 row inserted.
+Elapsed: 00:00:00.002
+SQL> INSERT INTO emp VALUES (5, 'Rohit', 65000)
+1 row inserted.
+Elapsed: 00:00:00.002
+SQL> INSERT INTO emp VALUES (6, 'Priya', 70000)
+1 row inserted.
+Elapsed: 00:00:00.002
+SQL> INSERT INTO emp VALUES (7, 'Arjun', 53000)
+1 row inserted
+Elapsed: 00:00:00.002
+SQL> INSERT INTO emp VALUES (8, 'Sneha', 46000)
+1 row inserted.
+Elapsed: 00:00:00.002
+SQL> INSERT INTO emp VALUES (9, 'Vikas', 80000)
+1 row inserted.
+Elapsed: 00:00:00.001
+SQL> INSERT INTO emp VALUES (10, 'Meera', 90000)
+1 row inserted.
+Elapsed: 00:00:00.001
+SQL> COMMIT
+Commit complete.
+Elapsed: 00:00:00.003
+CREATE OR REPLACE PROCEDURE show_employee_details
+IS
+CURSOR emp_cursor IS
+SELECT emp_id, emp_name, salary FROM emp;
+v_id emp.emp_id%TYPE;
+v_name emp.emp_name%TYPE;
+v_salary emp.salary%TYPE;
+BEGIN
+OPEN emp_cursor;
+LOOP
+FETCH emp_cursor INTO v_id, v_name, v_salary;
+EXIT WHEN emp_cursor%NOTFOUND;
+DBMS_OUTPUT.PUT_LINE(
+'ID: ' || v_id ||
+', Name: ' || v_name ||
+', Salary: ' || v_salary
+);
+END LOOP;
+CLOSE emp_cursor;
+END;
+Procedure SHOW_EMPLOYEE_DETAILS compiled
+Elapsed: 00:00:00.026
+SQL> BEGIN
+show_employee_details;
+END;
+ID: 1, Name: Aman, Salary: 40000
+ID: 2, Name: Neha, Salary: 72000
+ID: 3, Name: Karan, Salary: 51000
+ID: 4, Name: Isha, Salary: 48000
+ID: 5, Name: Rohit, Salary: 65000
+ID: 6, Name: Priya, Salary: 70000
+ID: 7, Name: Arjun, Salary: 53000
+ID: 8, Name: Sneha, Salary: 46000
+ID: 9, Name: Vikas, Salary: 80000
+ID: 10, Name: Meera, Salary: 90000
+PL/SQL procedure successfully completed.
+Elapsed: 00:00:00.129
+CREATE OR REPLACE PROCEDURE show_high_salary1(p_salary NUMBER)
+IS
+CURSOR emp_cursor IS
+SELECT emp_name, salary
+FROM emp
+WHERE salary > p_salary;
+v_name emp.emp_name%TYPE;
+v_salary emp.salary%TYPE;
+BEGIN
+OPEN emp_cursor;
+LOOP
+FETCH emp_cursor INTO v_name, v_salary;
+EXIT WHEN emp_cursor%NOTFOUND;
+DBMS_OUTPUT.PUT_LINE(v_name || ' earns ' || v_salary);
+END LOOP;
+CLOSE emp_cursor;
+END;
+Procedure SHOW_HIGH_SALARY1 compiled
+Elapsed: 00:00:00.024
+SQL> BEGIN show_high_salary1(50000); END;
+Neha earns 72000
+Karan earns 51000
+Rohit earns 65000
+Priya earns 70000
+Arjun earns 53000
+Vikas earns 80000
+Meera earns 90000
+PL/SQL procedure successfully completed.
+Elapsed: 00:00:00.015
+CREATE OR REPLACE FUNCTION total_salary1
+RETURN NUMBER
+IS
+CURSOR emp_cursor IS
+SELECT salary FROM emp;
+v_salary emp.salary%TYPE;
+v_total NUMBER := 0;
+BEGIN
+OPEN emp_cursor;
+LOOP
+FETCH emp_cursor INTO v_salary;
+EXIT WHEN emp_cursor%NOTFOUND;
+v_total := v_total + v_salary;
+END LOOP;
+CLOSE emp_cursor;
+RETURN v_total;
+END;
+Function TOTAL_SALARY1 compiled
+Elapsed: 00:00:00.016
+SQL> BEGIN DBMS_OUTPUT.PUT_LINE('Total Salary: ' || total_salary1); END;
+Total Salary: 615000
+PL/SQL procedure successfully completed.
+Elapsed: 00:00:00.007

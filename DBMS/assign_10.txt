@@ -1,0 +1,195 @@
+
+test> use Empdb
+switched to db Empdb
+
+Empdb> db.Employee.insertMany([
+ { Empid: 301, Name: "Parth", Company: "TCS", Salary: 50000, Age: 25 },
+ { Empid: 302, Name: "Anuj", Company: "Infosys", Salary: 60000, Age: 27 },
+ { Empid: 303, Name: "Kaustubh", Company: "Wipro", Salary: 55000, Age: 24 },
+ { Empid: 304, Name: "Anushka", Company: "TCS", Salary: 70000, Age: 26 },
+ { Empid: 305, Name: "Rohit", Company: "Infosys", Salary: 80000, Age: 30 },
+ { Empid: 306, Name: "Yash", Company: "Wipro", Salary: 45000, Age: 23 },
+ { Empid: 307, Name: "Swanand", Company: "TCS", Salary: 65000, Age: 28 }
+ ])
+{
+acknowledged: true,
+insertedIds: {
+'0': ObjectId('69db8d5863aa3223cd0f37f4'),
+'1': ObjectId('69db8d5863aa3223cd0f37f5'),
+'2': ObjectId('69db8d5863aa3223cd0f37f6'),
+'3': ObjectId('69db8d5863aa3223cd0f37f7'),
+'4': ObjectId('69db8d5863aa3223cd0f37f8'),
+'5': ObjectId('69db8d5863aa3223cd0f37f9'),
+'6': ObjectId('69db8d5863aa3223cd0f37fa')
+}
+}
+
+Empdb> db.Employee.aggregate([
+ { $count: "Total Employees" }
+ ])
+[ { 'Total Employees': 7 } ]
+
+Empdb> db.Employee.aggregate([
+ {
+ $group: {
+ _id: null,
+ AvgSalary: { $avg: "$Salary" }
+ }
+ }
+ ])
+[ { _id: null, AvgSalary: 60714.28571428572 } ]
+
+Empdb> db.Employee.aggregate([
+ {
+ $group: {
+ _id: null,
+ MaxSalary: { $max: "$Salary" }
+ }
+ }
+ ])
+[ { _id: null, MaxSalary: 80000 } ]
+
+Empdb> db.Employee.aggregate([
+ {
+ $group: {
+ _id: null,
+ MinSalary: { $min: "$Salary" }
+ }
+ }
+ ])
+[ { _id: null, MinSalary: 45000 } ]
+
+Empdb> db.Employee.aggregate([
+ {
+ $group: {
+ _id: null,
+ TotalSalary: { $sum: "$Salary" }
+ }
+ }
+ ])
+[ { _id: null, TotalSalary: 425000 } ]
+
+Empdb> db.Employee.aggregate([
+ {
+ $group: {
+ _id: "$Company",
+ TotalSalary: { $sum: "$Salary" }
+ }
+ }
+ ])
+[
+{ _id: 'Wipro', TotalSalary: 100000 },
+{ _id: 'Infosys', TotalSalary: 140000 },
+{ _id: 'TCS', TotalSalary: 185000 }
+]
+
+Empdb> db.Employee.aggregate([
+ {
+ $group: {
+ _id: "$Company",
+ AvgSalary: { $avg: "$Salary" }
+ }
+ }
+ ])
+[
+{ _id: 'TCS', AvgSalary: 61666.666666666664 },
+{ _id: 'Infosys', AvgSalary: 70000 },
+{ _id: 'Wipro', AvgSalary: 50000 }
+]
+
+Empdb> db.Employee.aggregate([
+ {
+ $match: { Salary: { $gt: 60000 } }
+ }
+ ]).pretty()
+[
+{
+_id: ObjectId('69db8d5863aa3223cd0f37f7'),
+Empid: 304,
+Name: 'Anushka',
+Company: 'TCS',
+Salary: 70000,
+Age: 26
+},
+{
+_id: ObjectId('69db8d5863aa3223cd0f37f8'),
+Empid: 305,
+Name: 'Rohit',
+Company: 'Infosys',
+Salary: 80000,
+Age: 30
+},
+{
+_id: ObjectId('69db8d5863aa3223cd0f37fa'),
+Empid: 307,
+Name: 'Swanand',
+Company: 'TCS',
+Salary: 65000,
+Age: 28
+}
+]
+11. Sort by Salary (Descending)
+Empdb> db.Employee.aggregate([
+ {
+ $sort: { Salary: -1 }
+ }
+ ]).pretty()
+[
+{
+_id: ObjectId('69db8d5863aa3223cd0f37f8'),
+Empid: 305,
+Name: 'Rohit',
+Company: 'Infosys',
+Salary: 80000,
+Age: 30
+},
+{
+_id: ObjectId('69db8d5863aa3223cd0f37f7'),
+Empid: 304,
+Name: 'Anushka',
+Company: 'TCS',
+Salary: 70000,
+Age: 26
+},
+{
+_id: ObjectId('69db8d5863aa3223cd0f37fa'),
+Empid: 307,
+Name: 'Swanand',
+Company: 'TCS',
+Salary: 65000,
+Age: 28
+},
+{
+_id: ObjectId('69db8d5863aa3223cd0f37f5'),
+Empid: 302,
+Name: 'Anuj',
+Company: 'Infosys',
+Salary: 60000,
+Age: 27
+},
+{
+_id: ObjectId('69db8d5863aa3223cd0f37f6'),
+Empid: 303,
+Name: 'Kaustubh',
+Company: 'Wipro',
+Salary: 55000,
+Age: 24
+},
+{
+_id: ObjectId('69db8d5863aa3223cd0f37f4'),
+Empid: 301,
+Name: 'Parth',
+Company: 'TCS',
+Salary: 50000,
+Age: 25
+},
+{
+_id: ObjectId('69db8d5863aa3223cd0f37f9'),
+Empid: 306,
+Name: 'Yash',
+Company: 'Wipro',
+Salary: 45000,
+Age: 23
+}
+]
+Empdb>

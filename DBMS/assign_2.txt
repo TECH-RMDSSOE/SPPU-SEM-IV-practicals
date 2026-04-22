@@ -1,0 +1,90 @@
+mysql> CREATE DATABASE collegeDB;
+ERROR 1007 (HY000): Can't create database 'collegeDB'; database exists
+mysql> CREATE DATABASE collegedb;
+Query OK, 1 row affected (0.10 sec)
+mysql> USE collegedb;
+Database changed
+mysql> CREATE TABLE students(
+-> studentid INT,
+-> name VARCHAR(50),
+-> email VARCHAR(50),
+-> age INT,
+-> departmentid INT);
+Query OK, 0 rows affected (0.34 sec)
+mysql> CREATE TABLE departments(
+-> departmentid INT PRIMARY KEY,
+-> department_name VARCHAR(50) NOT NULL);
+Query OK, 0 rows affected (0.65 sec)
+mysql> ALTER TABLE students
+-> ADD phone_number VARCHAR(15);
+Query OK, 0 rows affected (0.82 sec)
+Records: 0 Duplicates: 0 Warnings: 0
+mysql> ALTER TABLE students
+-> ADD CONSTRAINT pk_students
+-> PRIMARY KEY (studentid);
+Query OK, 0 rows affected (0.69 sec)
+Records: 0 Duplicates: 0 Warnings: 0
+mysql> ALTER TABLE students
+-> MODIFY name VARCHAR(50) NOT NULL;
+Query OK, 0 rows affected (0.90 sec)
+Records: 0 Duplicates: 0 Warnings: 0
+mysql> ALTER TABLE students
+-> ADD CONSTRAINT unique_email
+-> UNIQUE (email);
+Query OK, 0 rows affected (0.20 sec)
+Records: 0 Duplicates: 0 Warnings: 0
+mysql> ALTER TABLE students
+-> ADD CONSTRAINT check_age
+-> CHECK (Age >= 17);
+Query OK, 0 rows affected (1.14 sec)
+Records: 0 Duplicates: 0 Warnings: 0
+mysql> INSERT INTO departments VALUES(1, 'Computer Science');
+Query OK, 1 row affected (0.07 sec)
+mysql> INSERT INTO departments VALUES(2, 'Mechanical');
+Query OK, 1 row affected (0.08 sec)
+mysql> INSERT INTO departments VALUES(3, 'Electrical');
+Query OK, 1 row affected (0.07 sec)
+mysql> INSERT INTO departments VALUES(4, 'Civil');
+Query OK, 1 row affected (0.06 sec)
+mysql> INSERT INTO students VALUES (101, 'salim shaikh', 'salim@gmail.com', 18, 1, '1234567890');
+\Query OK, 1 row affected (0.06 sec)
+mysql> INSERT INTO students VALUES (102, 'zeeshan tamboli', 'zeeshan@gmail.com', 19, 2, '1234567891');
+Query OK, 1 row affected (0.06 sec)
+mysql> INSERT INTO students VALUES (103, 'irfan pathan', 'irfan@gmail.com', 19, 1, '1234567892');
+Query OK, 1 row affected (0.07 sec)
+mysql> INSERT INTO students VALUES (104, 'vedant pohankar', 'vedant@gmail.com', 19, 3, '1234567893');
+Query OK, 1 row affected (0.07 sec)
+mysql> INSERT INTO students VALUES (105, 'fuzail shaikh', 'fuzail@gmail.com', 20, 4, '1234567894');
+Query OK, 1 row affected (0.06 sec)
+mysql> RENAME TABLE students TO collegestudents;
+Query OK, 0 rows affected (0.27 sec)
+mysql> SELECT * FROM collegestudents;
++-----------+-----------------+--------------------+------+--------------+--------------+
+| studentid | name | email | age | departmentid | phone_number |
++-----------+-----------------+--------------------+------+--------------+--------------+
+| 101 | salim shaikh | salim@gmail.com | 18 | 1 | 1234567890 |
+| 102 | zeeshan tamboli | zeeshan@gmail.com | 19 | 2 | 1234567891 |
+| 103 | irfan pathan | irfan@gmail.com | 19 | 1 | 1234567892 |
+| 104 | vedant pohankar | vedant@gmail.com | 19 | 3 | 1234567893 |
+| 105 | fuzail shaikh | fuzail@gmail.com | 20 | 4 | 1234567894 |
++-----------+-----------------+--------------------+------+--------------+--------------+
+5 rows in set (0.00 sec)
+mysql> SELECT * FROM departments;
++--------------+------------------+
+| departmentid | department_name |
++--------------+------------------+
+| 1 | Computer Science |
+| 2 | Mechanical |
+| 3 | Electrical |
+| 4 | Civil |
++--------------+------------------+
+4 rows in set (0.00 sec)
+mysql> TRUNCATE TABLE collegestudents;
+Query OK, 0 rows affected (0.90 sec)
+mysql> SELECT * FROM collegestudents;
+Empty set (0.00 sec)
+mysql> DROP TABLE departments;
+Query OK, 0 rows affected (0.36 sec)
+mysql> SELECT * FROM departments;
+ERROR 1146 (42S02): Table 'collegedb.departments' doesn't exist
+mysql>

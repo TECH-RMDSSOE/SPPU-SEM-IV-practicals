@@ -1,0 +1,150 @@
+CREATE TABLE emp2(
+emp_id NUMBER PRIMARY KEY,
+emp_name VARCHAR2(50),
+salary NUMBER
+)
+Table EMP2 created.
+Elapsed: 00:00:00.021
+CREATE TABLE emp_audit(
+emp_id NUMBER,
+action VARCHAR2(20),
+action_date DATE
+)
+Table EMP_AUDIT created.
+Elapsed: 00:00:00.008
+SQL> CREATE TABLE departments( dept_id NUMBER PRIMARY KEY, dept_name VARCHAR2(50) )
+Table DEPARTMENTS created.
+Elapsed: 00:00:00.013
+SQL> ALTER TABLE emp2 ADD dept_id NUMBER
+Table EMP2 altered.
+Elapsed: 00:00:00.028
+SQL> INSERT INTO departments VALUES (1, 'HR')
+1 row inserted.
+Elapsed: 00:00:00.015
+SQL> INSERT INTO departments VALUES (2, 'IT')
+1 row inserted.
+Elapsed: 00:00:00.002
+SQL> INSERT INTO departments VALUES (3, 'Sales')
+1 row inserted.
+Elapsed: 00:00:00.002
+SQL> INSERT INTO departments VALUES (4, 'Finance')
+1 row inserted.
+Elapsed: 00:00:00.002
+SQL> INSERT INTO departments VALUES (5, 'Admin')
+1 row inserted.
+Elapsed: 00:00:00.002
+SQL> INSERT INTO departments VALUES (6, 'Support')
+1 row inserted.
+Elapsed: 00:00:00.002
+SQL> INSERT INTO departments VALUES (7, 'Marketing')
+1 row inserted.
+Elapsed: 00:00:00.002
+SQL> INSERT INTO departments VALUES (8, 'Research')
+1 row inserted.
+Elapsed: 00:00:00.002
+SQL> INSERT INTO departments VALUES (9, 'Security')
+1 row inserted.
+Elapsed: 00:00:00.002
+SQL> INSERT INTO departments VALUES (10, 'Management')
+1 row inserted.
+Elapsed: 00:00:00.002
+CREATE OR REPLACE TRIGGER trg_salary_salary
+BEFORE INSERT OR UPDATE ON emp2
+FOR EACH ROW
+BEGIN
+IF :NEW.salary <= 0 THEN
+RAISE_APPLICATION_ERROR(-20001, 'Salary must be greater than zero');
+END IF;
+END;
+Trigger TRG_SALARY_SALARY compiled
+Elapsed: 00:00:00.018
+CREATE OR REPLACE TRIGGER trg_no_delete_high_salary
+BEFORE DELETE ON emp2
+FOR EACH ROW
+BEGIN
+IF :OLD.salary > 60000 THEN
+RAISE_APPLICATION_ERROR(-20002, 'Cannot delete employees with salary greater than 60000');
+END IF;
+END;
+Trigger TRG_NO_DELETE_HIGH_SALARY compiled
+Elapsed: 00:00:00.011
+CREATE OR REPLACE TRIGGER trg_emp_audit
+AFTER INSERT ON emp2
+FOR EACH ROW
+BEGIN
+INSERT INTO emp_audit
+VALUES(:NEW.emp_id,'INSERT', SYSDATE);
+END;
+Trigger TRG_EMP_AUDIT compiled
+Elapsed: 00:00:00.011
+CREATE OR REPLACE TRIGGER trg_dept_delete
+BEFORE DELETE ON departments
+FOR EACH ROW
+DECLARE
+v_count NUMBER;
+BEGIN
+SELECT COUNT(*) INTO v_count
+FROM emp2
+WHERE dept_id = :OLD.dept_id;
+IF v_count > 0 THEN
+RAISE_APPLICATION_ERROR(-20003, 'Department has employees. Cannot delete.');
+END IF;
+END;
+Trigger TRG_DEPT_DELETE compiled
+Elapsed: 00:00:00.013
+CREATE OR REPLACE TRIGGER trg_default_salary
+BEFORE INSERT ON emp2
+FOR EACH ROW
+BEGIN
+IF :NEW.salary IS NULL THEN
+:NEW.salary := 35000;
+END IF;
+END;
+Trigger TRG_DEFAULT_SALARY compiled
+Elapsed: 00:00:00.013
+SQL> INSERT INTO emp2 VALUES (201, 'Aditya', 52000, 1)
+1 row inserted.
+Elapsed: 00:00:00.022
+SQL> INSERT INTO emp2 VALUES (202, 'Pooja', 47000, 2)
+1 row inserted.
+Elapsed: 00:00:00.002
+SQL> INSERT INTO emp2 VALUES (203, 'Rahul', 61000, 3)
+1 row inserted.
+Elapsed: 00:00:00.002
+SQL> INSERT INTO emp2 VALUES (204, 'Snehal', 45000, 4)
+1 row inserted.
+Elapsed: 00:00:00.002
+SQL> INSERT INTO emp2 VALUES (205, 'Kunal', 30000, 5)
+1 row inserted.
+Elapsed: 00:00:00.002
+SQL> INSERT INTO emp2 VALUES (206, 'Anjali', 38000, 6)
+1 row inserted.
+Elapsed: 00:00:00.002
+SQL> INSERT INTO emp2 VALUES (207, 'Vishal', 70000, 7)
+1 row inserted.
+Elapsed: 00:00:00.002
+SQL> INSERT INTO emp2 VALUES (208, 'Komal', 42000, 8)
+1 row inserted.
+Elapsed: 00:00:00.003
+SQL> INSERT INTO emp2 VALUES (209, 'Rohini', 39000, 9)
+1 row inserted.
+Elapsed: 00:00:00.002
+SQL> INSERT INTO emp2 VALUES (210, 'Sagar', NULL, 10)
+1 row inserted.
+Elapsed: 00:00:00.002
+SQL> SELECT * FROM emp_audit
+SQL> SELECT * FROM departments
+DEPT_ID DEPT_NAME
+------- ------------
+1 HR
+2 IT
+3 Sales
+4 Finance
+5 Admin
+6 Support
+7 Marketing
+8 Research
+9 Security
+10 Management
+Elapsed: 00:00:00.006
+10 rows selected.

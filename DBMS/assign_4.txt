@@ -1,0 +1,96 @@
+mysql> CREATE DATABASE companyDB;
+Query OK, 1 row affected (0.13 sec)
+mysql> USE companyDB
+Database changed
+mysql> CREATE TABLE employee(
+-> empid INT PRIMARY KEY,
+-> empname VARCHAR(50),
+-> department VARCHAR(20),
+-> salary DECIMAL(10,2);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 5
+mysql> CREATE TABLE employee( empid INT PRIMARY KEY, empname VARCHAR(50), department VARCHAR(20), salary DECIMAL(10,2));
+Query OK, 0 rows affected (0.36 sec)
+mysql> INSERT INTO employee VALUES
+-> (1, 'vedant', 'Mechanical', 40000)
+-> (2, 'irfan', 'CS', 100000)
+-> (3, 'salim', 'IT', 99000)
+-> (4, 'fuzail', 'HR', 50000)
+-> (5, 'aditya', 'Finance', 20000);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(2, 'irfan', 'CS', 100000)
+(3, 'salim', 'IT', 99000)
+(4, 'fuzail', 'HR', 50000' at line 3
+mysql> INSERT INTO employee VALUES (1, 'vedant', 'Mechanical', 40000), (2, 'irfan', 'CS', 100000), (3, 'salim', 'IT', 99000), (4, 'fuzail', 'HR', 50000), (5, 'aditya', 'Finance', 20000);
+Query OK, 5 rows affected (0.07 sec)
+Records: 5 Duplicates: 0 Warnings: 0
+mysql> SELECT * FROM employee
+-> ;
++-------+----------+------------+-----------+
+| empid | empname | department | salary |
++-------+----------+------------+-----------+
+| 1 | vedant | Mechanical | 40000.00 |
+| 2 | irfan | CS | 100000.00 |
+| 3 | salim | IT | 99000.00 |
+| 4 | fuzail | HR | 50000.00 |
+| 5 | aditya | Finance | 20000.00 |
++-------+----------+------------+-----------+
+5 rows in set (0.00 sec)
+mysql> SELECt COUNT(*) AS total_employees FROM employee;
++-----------------+
+| total_employees |
++-----------------+
+| 5 |
++-----------------+
+1 row in set (0.02 sec)
+mysql> SELECT department, SUM(salary) AS total_salary FROM employee GROUP BY department;
++------------+--------------+
+| department | total_salary |
++------------+--------------+
+| Mechanical | 40000.00 |
+| CS | 100000.00 |
+| IT | 99000.00 |
+| HR | 50000.00 |
+| Finance | 20000.00 |
++------------+--------------+
+5 rows in set (0.00 sec)
+mysql> SELECT department, AVG(salary) AS avg_salary FROM employee GROUP BY department;
++------------+---------------+
+| department | avg_salary |
++------------+---------------+
+| Mechanical | 40000.000000 |
+| CS | 100000.000000 |
+| IT | 99000.000000 |
+| HR | 50000.000000 |
+| Finance | 20000.000000 |
++------------+---------------+
+5 rows in set (0.01 sec)
+mysql> SELECT department, MIN(salary) AS minimum_salary, MAX(salary) AS maximum_salary FROM employee GROUP BY department;
++------------+----------------+----------------+
+| department | minimum_salary | maximum_salary |
++------------+----------------+----------------+
+| Mechanical | 40000.00 | 40000.00 |
+| CS | 100000.00 | 100000.00 |
+| IT | 99000.00 | 99000.00 |
+| HR | 50000.00 | 50000.00 |
+| Finance | 20000.00 | 20000.00 |
++------------+----------------+----------------+
+5 rows in set (0.00 sec)
+mysql> SELECT department, AVG(salary) AS avg_salary FROM employee GROUP BY department HAVING AVG(salary)> 40000;
++------------+---------------+
+| department | avg_salary |
++------------+---------------+
+| CS | 100000.000000 |
+| IT | 99000.000000 |
+| HR | 50000.000000 |
++------------+---------------+
+3 rows in set (0.00 sec)
+mysql> SELECT department, COUNT(*) AS total_employees FROM employee GROUP BY department HAVING COUNT(*)>1;
+Empty set (0.00 sec)
+mysql> SELECT department, SUM(salary) AS total_salary FROM employee GROUP BY department HAVING SUM(salary)>50000;
++------------+--------------+
+| department | total_salary |
++------------+--------------+
+| CS | 100000.00 |
+| IT | 99000.00 |
++------------+--------------+
+2 rows in set (0.00 sec)
+mysql>

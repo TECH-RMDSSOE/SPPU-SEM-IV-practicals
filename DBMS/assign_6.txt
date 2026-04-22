@@ -1,0 +1,174 @@
+Microsoft Windows [Version 10.0.19045.6466]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\DELL>mysql -u root -p
+Enter password: ************
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 19
+Server version: 8.0.45 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++---------------------+
+| Database            |
++---------------------+
+| college_db          |
+| employee_system     |
+| employees_info      |
+| information_schema  |
+| market              |
+| mysql               |
+| online_shoping      |
+| performance_schema  |
+| product_customer    |
+| student_information |
++---------------------+
+10 rows in set (0.01 sec)
+
+mysql> use database online_shoping;
+ERROR 1049 (42000): Unknown database 'database'
+mysql> use  online_shoping;
+Database changed
+mysql> show tables;
++--------------------------+
+| Tables_in_online_shoping |
++--------------------------+
+| customer                 |
+| ordered                  |
+| ordered_view             |
+| product                  |
++--------------------------+
+4 rows in set (0.01 sec)
+
+mysql> select * from customer;
++------+--------+---------+
+| c_id | c_name | city    |
++------+--------+---------+
+|    1 | jae-i  | pune    |
+|    2 | kim    | delhi   |
+|    3 | jay    | kolkata |
+|    4 | shri   | patna   |
+|    5 | rick   | delhi   |
+|    6 | jack   | pune    |
+|    7 | sham   | rule    |
++------+--------+---------+
+7 rows in set (0.02 sec)
+
+mysql> select * from product;
++------+----------+--------+
+| p_id | p_name   | price  |
++------+----------+--------+
+|    1 | apple    |    150 |
+|    2 | computer | 150000 |
+|    3 | pen      |    100 |
+|    4 | book     |    150 |
+|    5 | mobile   |  30000 |
+|    6 | table    |   9000 |
+|    7 | bag      |    450 |
++------+----------+--------+
+7 rows in set (0.00 sec)
+
+mysql> select * from ordered;
++------+------+------+----------+
+| o_id | p_id | c_id | quantity |
++------+------+------+----------+
+|    1 |    2 |    3 |    15000 |
+|    2 |    3 |    2 |     4679 |
+|    3 |    3 |    2 |    40679 |
+|    4 |    4 |    4 |    98779 |
+|    5 |    5 |    6 |     9809 |
+|    6 |    6 |    5 |     9809 |
+|    7 |    7 |    7 |    99900 |
++------+------+------+----------+
+7 rows in set (0.00 sec)
+
+mysql> select c_name from customer c_id in( select c_id from ordered);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'in( select c_id from ordered)' at line 1
+mysql> select c_name from customer where c_id in( select c_id from ordered);
++--------+
+| c_name |
++--------+
+| kim    |
+| jay    |
+| shri   |
+| rick   |
+| jack   |
+| sham   |
++--------+
+6 rows in set (0.02 sec)
+
+mysql> select c_name from customer where c_id not in( select c_id from ordered);
++--------+
+| c_name |
++--------+
+| jae-i  |
++--------+
+1 row in set (0.00 sec)
+
+mysql> select p_name,price from product where price =(select max(price) from product);
++----------+--------+
+| p_name   | price  |
++----------+--------+
+| computer | 150000 |
++----------+--------+
+1 row in set (0.02 sec)
+
+mysql> select o_id,(select price from product where product.p_id=ordered.p_id) * quantity as total_amount from ordered;
++------+--------------+
+| o_id | total_amount |
++------+--------------+
+|    1 |   2250000000 |
+|    2 |       467900 |
+|    3 |      4067900 |
+|    4 |     14816850 |
+|    5 |    294270000 |
+|    6 |     88281000 |
+|    7 |     44955000 |
++------+--------------+
+7 rows in set (0.00 sec)
+
+mysql> select c_id,total from(select ordered.c_id,sum(product.price * ordered.quantity) as total from ordered join product on ordered.p_id=product.p_id group by ordered.c_id) as purchase where total>30000;
++------+------------+
+| c_id | total      |
++------+------------+
+|    3 | 2250000000 |
+|    2 |    4535800 |
+|    4 |   14816850 |
+|    6 |  294270000 |
+|    5 |   88281000 |
+|    7 |   44955000 |
++------+------------+
+6 rows in set (0.02 sec)
+
+mysql> select p_name,price from product where price>(select avg(price) from product where product.p_id=ordered.p_id);
+ERROR 1054 (42S22): Unknown column 'ordered.p_id' in 'where clause'
+mysql> select p_name,price from product where price>(select avg(price) from product where product.p_id=product.p_id);
++----------+--------+
+| p_name   | price  |
++----------+--------+
+| computer | 150000 |
+| mobile   |  30000 |
++----------+--------+
+2 rows in set (0.00 sec)
+
+mysql> select c_name from customer C where exists(select 1 from ordered O where O.c_id=C.c_id);
++--------+
+| c_name |
++--------+
+| kim    |
+| jay    |
+| shri   |
+| rick   |
+| jack   |
+| sham   |
++--------+
+6 rows in set (0.00 sec)
+
+mysql>

@@ -1,0 +1,300 @@
+(A) Data Manipulation Language
+mysql> CREATE DATABASE CollegeDB;
+Query OK, 1 row affected (0.09 sec)
+mysql> USE CollegeDB;
+Database changed
+mysql> CREATE TABLE students(
+-> studentid INT,
+-> name VARCHAR(50),
+-> email VARCHAR(50),
+-> age INT,
+-> departmentid INT,
+-> marks INT);
+Query OK, 0 rows affected (0.35 sec)
+mysql> INSERT INTO students VALUES (1, 'aditya sharma', 'aditya@gmail.com', 18, 101, 78);
+Query OK, 1 row affected (0.07 sec)
+mysql> INSERT INTO students VALUES (2, 'fuzail shaikh', 'fuzail@gmail.com', 19, 102, 28);
+Query OK, 1 row affected (0.07 sec)
+mysql> INSERT INTO students VALUES (3, 'irfan pathan', 'irfan@gmail.com',
+19, 101, 100);
+Query OK, 1 row affected (0.10 sec)
+mysql> INSERT INTO students VALUES (4, 'Parth Biradar', 'parth@gmail.com', 19, 103, 80);
+Query OK, 1 row affected (0.07 sec)
+mysql> INSERT INTO students VALUES (5, 'Rohit sharma', 'rohit@gmail.com', 20, 104, 100);
+Query OK, 1 row affected (0.06 sec)
+mysql> SELECT name, marks +5 AS bonusmarks FROM students;
++-----------------+------------+
+| name | bonusmarks |
++-----------------+------------+
+| aditya sharma | 83 |
+| fuzail shaikh | 33 |
+| irfan pathan | 105 |
+| Parth Biradar | 85 |
+| Rohit sharma | 105 |
++-----------------+------------+
+5 rows in set (0.00 sec)
+mysql> SELECT name, marks *2 AS doublemarks FROM students;
++-----------------+-------------+
+| name | doublemarks |
++-----------------+-------------+
+| aditya sharma | 156 |
+| fuzail shaikh | 56 |
+| irfan pathan | 200 |
+| Parth Biradar | 160 |
+| Rohit sharma | 200 |
++-----------------+-------------+
+5 rows in set (0.00 sec)
+mysql> SELECT name, marks/2 AS halfmarks FROM students;
++-----------------+-----------+
+| name | halfmarks |
++-----------------+-----------+
+| aditya sharma | 39.0000 |
+| fuzail shaikh | 14.0000 |
+| irfan pathan | 50.0000 |
+| Parth Biradar | 40.0000 |
+| Rohit sharma | 50.0000 |
++-----------------+-----------+
+5 rows in set (0.00 sec)
+mysql> SELECT * FROM students WHERE departmentid=101 AND marks>70;
++-----------+-----------------+--------------------+------+--------------+-------+
+| studentid | name | email | age | departmentid | marks |
++-----------+-----------------+--------------------+------+--------------+-------+
+| 1 | aditya sharma | aditya@gmail.com | 18 | 101 | 78 |
+| 3 | irfan pathan | irfan@gmail.com | 19 | 101 | 100 |
++-----------+-----------------+--------------------+------+--------------+-------+
+2 rows in set (0.00 sec)
+mysql> SELECT * FROM students WHERE departmentid=101 OR marks>70;
++-----------+-----------------+--------------------+------+--------------+-------+
+| studentid | name | email | age | departmentid | marks |
++-----------+-----------------+--------------------+------+--------------+-------+
+| 1 | aditya sharma | aditya@gmail.com | 18 | 101 | 78 |
+| 3 | irfan pathan | irfan@gmail.com | 19 | 101 | 100 |
+| 4 | Parth Biradar | parth@gmail.com | 19 | 103 | 80 |
+| 5 | Rohit sharma | rohit@gmail.com | 20 | 104 | 100 |
++-----------+-----------------+--------------------+------+--------------+-------+
+4 rows in set (0.00 sec)
+mysql> SELECT * FROM students WHERE NOT departmentid=101;
++-----------+-----------------+-----------------+------+--------------+-------+
+| studentid | name | email | age | departmentid | marks |
++-----------+-----------------+-----------------+------+--------------+-------+
+| 2 | fuzail shaikh | fuzail@gmail.com | 19 | 102 | 28 |
+| 4 | Parth Biradar | parth@gmail.com | 19 | 103 | 80 |
+| 5 | Rohit sharma | rohit@gmail.com | 20 | 104 | 100 |
++-----------+-----------------+-----------------+------+--------------+-------+
+3 rows in set (0.00 sec)
+mysql> SELECT * FROM students WHERE departmentid=101
+-> UNION
+-> SELECT * FROM students WHERE marks>70;
++-----------+-----------------+--------------------+------+--------------+-------+
+| studentid | name | email | age | departmentid | marks |
++-----------+-----------------+--------------------+------+--------------+-------+
+| 1 | aditya sharma | aditya@gmail.com | 18 | 101 | 78 |
+| 3 | irfan pathan | irfan@gmail.com | 19 | 101 | 100 |
+| 4 | Parth Biradar | parth@gmail.com | 19 | 103 | 80 |
+| 5 | Rohit sharma | rohit@gmail.com | 20 | 104 | 100 |
++-----------+-----------------+--------------------+------+--------------+-------+
+4 rows in set (0.00 sec)
+mysql> SELECT UPPER(name) FROM students;
++-----------------+
+| UPPER(name) |
++-----------------+
+| aditya sharma |
+| fuzail shaikh |
+| irfan pathan |
+| PARTH BIRADAR |
+| ROHIT sharma |
++-----------------+
+5 rows in set (0.00 sec)
+mysql> SELECT LOWER(name) FROM students;
++-----------------+
+| LOWER(name) |
++-----------------+
+| aditya sharma |
+| fuzail shaikh |
+| irfan pathan |
+| parth biradar |
+| rohit sharma |
++-----------------+
+5 rows in set (0.00 sec)
+(B)Data Access Control
+mysql> CREATE USER 'student1'@'localhost' IDENTIFIED BY 'pass123';
+Query OK, 0 rows affected (0.18 sec)
+mysql> GRANT SELECT ON CollegeDB.students
+-> TO 'student1'@'localhost';
+Query OK, 0 rows affected (0.07 sec)
+mysql> GRANT SELECT, INSERT, UPDATE ON CollegeDB.students TO 'student1'@'localhost';
+Query OK, 0 rows affected (0.06 sec)
+mysql> GRANT ALL PRIVILEGES
+-> ON CollegeDB.*
+-> TO 'student1'@'localhost';
+Query OK, 0 rows affected (0.07 sec)
+mysql> DROP USER 'student1'@'localhost';
+Query OK, 0 rows affected (0.07 sec)
+mysql> CREATE USER 'admin1'@'localhost' IDENTIFIED BY 'admin123';
+Query OK, 0 rows affected (0.10 sec)
+mysql> CREATE USER 'faculty1'@'localhost' IDENTIFIED BY 'faculty123';
+Query OK, 0 rows affected (0.07 sec)
+mysql> CREATE USER 'student1'@'localhost' IDENTIFIED BY 'student123';
+\Query OK, 0 rows affected (0.07 sec)
+mysql> CREATE ROLE 'ADMIN_role';
+Query OK, 0 rows affected (0.06 sec)
+mysql> CREATE ROLE 'FACULTY_role';
+Query OK, 0 rows affected (0.07 sec)
+mysql> CREATE ROLE 'STUDENT_role';
+Query OK, 0 rows affected (0.07 sec)
+mysql> GRANT ALL PRIVILEGES ON CollegeDB.* TO 'ADMIN_role';
+Query OK, 0 rows affected (0.06 sec)
+mysql> GRANT SELECT, UPDATE ON CollegeDB.students TO 'FACULTY_role';
+Query OK, 0 rows affected (0.06 sec)
+mysql> GRANT SELECT ON CollegeDB.students TO 'STUDENT_role';
+Query OK, 0 rows affected (0.06 sec)
+mysql> GRANT 'ADMIN_role' TO 'admin1'@'localhost';
+Query OK, 0 rows affected (0.07 sec)
+mysql> GRANT 'FACULTY_role' TO 'faculty1'@'localhost';
+Query OK, 0 rows affected (0.08 sec)
+mysql> GRANT 'STUDENT_role' TO 'student1'@'localhost';
+Query OK, 0 rows affected (0.07 sec)
+mysql> SET DEFAULT ROLE ALL TO
+-> 'admin1'@'localhost',
+-> 'faculty1'@'localhost',
+-> 'student1'@'localhost';
+Query OK, 0 rows affected (0.07 sec)
+mysql> SHOW GRANTS FOR 'faculty1'@'localhost';
++----------------------------------------------------+
+| Grants for faculty1@localhost |
++----------------------------------------------------+
+| GRANT USAGE ON *.* TO `faculty1`@`localhost` |
+| GRANT `FACULTY_role`@`%` TO `faculty1`@`localhost` |
++----------------------------------------------------+
+2 rows in set (0.00 sec)
+mysql> REVOKE UPDATE ON CollegeDB.students FROM 'FACULTY_role';
+Query OK, 0 rows affected (0.07 sec)
+mysql> SHOW GRANTS FOR 'faculty1'@'localhost';
++----------------------------------------------------+
+| Grants for faculty1@localhost |
++----------------------------------------------------+
+| GRANT USAGE ON *.* TO `faculty1`@`localhost` |
+| GRANT `FACULTY_role`@`%` TO `faculty1`@`localhost` |
++----------------------------------------------------+
+2 rows in set (0.00 sec)
+mysql> DROP ROLE 'STUDENT_role';
+Query OK, 0 rows affected (0.10 sec)
+mysql> DROP USER 'student1'@'localhost';
+Query OK, 0 rows affected (0.07 sec)
+Admin
+(base) rmdstic@rmdstic-OptiPlex-3020:~$ mysql -u admin1 -p
+Enter password:
+Welcome to the MySQL monitor. Commands end with ; or \g.
+Your MySQL connection id is 20
+Server version: 8.0.42-0ubuntu0.20.04.1 (Ubuntu)
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+mysql> INSERT INTO CollegeDB.students VALUE(1, 'Parth', 'parth@gmail.com', 18, 102, 45)
+-> ;
+Query OK, 1 row affected (0.07 sec)
+mysql>
+Faculty
+(base) rmdstic@rmdstic-OptiPlex-3020:~$ mysql -u faculty -p
+Enter password:
+ERROR 1045 (28000): Access denied for user 'faculty'@'localhost' (using password: YES)
+(base) rmdstic@rmdstic-OptiPlex-3020:~$ mysql -u faculty -p
+Enter password:
+ERROR 1045 (28000): Access denied for user 'faculty'@'localhost' (using password: YES)
+(base) rmdstic@rmdstic-OptiPlex-3020:~$ mysql -u faculty1 -p
+Enter password:
+Welcome to the MySQL monitor. Commands end with ; or \g.
+Your MySQL connection id is 19
+Server version: 8.0.42-0ubuntu0.20.04.1 (Ubuntu)
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+mysql> INSERT INTO CollegeDB.students VALUE(1, 'Parth', 'parth@gmail.com', 18, 102, 45);
+ERROR 1142 (42000): INSERT command denied to user 'faculty1'@'localhost' for table 'students'
+mysql>
+Student
+(base) rmdstic@rmdstic-OptiPlex-3020:~$ mysql -u student1 -p
+Enter password:
+Welcome to the MySQL monitor. Commands end with ; or \g.
+Your MySQL connection id is 16
+Server version: 8.0.42-0ubuntu0.20.04.1 (Ubuntu)
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+mysql> SELECT * FROM CollegeDB.students;
++-----------+-----------------+--------------------+------+--------------+-------+
+| studentid | name | email | age | departmentid | marks |
++-----------+-----------------+--------------------+------+--------------+-------+
+| 1 | aditya sharma | aditya@gmail.com | 18 | 101 | 78 |
+| 2 | fuzail shaikh | fuzail@gmail.com | 19 | 102 | 28 |
+| 3 | irfan pathan | irfan@gmail.com | 19 | 101 | 100 |
+| 4 | Parth Biradar | parth@gmail.com | 19 | 103 | 80 |
+| 5 | Rohit sharma | rohit@gmail.com | 20 | 104 | 100 |
++-----------+-----------------+--------------------+------+--------------+-------+
+5 rows in set (0.00 sec)
+mysql> INSERT INTO CollegeDB.students VALUE(1, 'Parth', 'parth@gmail.com', 18, 102, 45)
+-> ;
+ERROR 1142 (42000): INSERT command denied to user 'student1'@'localhost' for table 'students'
+mysql>
+(C) Transaction Control
+mysql> CREATE TABLE account(
+-> acc_no INT PRIMARY KEY,
+-> acc_holder VARCHAR(50),
+-> balance INT);
+Query OK, 0 rows affected (0.41 sec)
+mysql> INSERT INTO account VALUES
+-> (101, 'fuzail shaikh', 100000),
+-> (102, 'Yash patil', 20000000);
+Query OK, 2 rows affected (0.09 sec)
+Records: 2 Duplicates: 0 Warnings: 0
+mysql> SELECT * FROM account
+-> ;
++--------+---------------+----------+
+| acc_no | acc_holder | balance |
++--------+---------------+----------+
+| 101 | fuzail shaikh | 100000 |
+| 102 | Yash patil | 20000000 |
++--------+---------------+----------+
+2 rows in set (0.00 sec)
+mysql> START TRANSACTION;
+Query OK, 0 rows affected (0.00 sec)
+mysql> UPDATE account
+-> SET balance = balance -2000
+-> WHERE acc_no=101;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1 Changed: 1 Warnings: 0
+mysql> UPDATE account
+-> SET balance = balance +20000
+-> WHERE acc_no = 102
+-> ;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1 Changed: 1 Warnings: 0
+mysql> SAVEPOINT transfer_done;
+Query OK, 0 rows affected (0.00 sec)
+mysql> SELECT * FROM account
+-> ;
++--------+---------------+----------+
+| acc_no | acc_holder | balance |
++--------+---------------+----------+
+| 101 | fuzail shaikh | 98000 |
+| 102 | Yash patil | 20020000 |
++--------+---------------+----------+
+2 rows in set (0.00 sec)
+mysql> COMMIT;
+Query OK, 0 rows affected (0.06 sec)
+mysql> SELECT * FROM account
+-> ;
++--------+---------------+----------+
+| acc_no | acc_holder | balance |
++--------+---------------+----------+
+| 101 | fuzail shaikh | 98000 |
+| 102 | Yash patil | 20020000 |
++--------+---------------+----------+
+2 rows in set (0.00 sec)
+mysql>

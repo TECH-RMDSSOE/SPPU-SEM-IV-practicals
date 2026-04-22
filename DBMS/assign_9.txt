@@ -1,0 +1,302 @@
+1. Switch DB
+test> use Empdb
+
+switched to db Empdb
+Empdb> db.Employee.insertMany([
+ {
+ Empid: 201,
+ Name: { FName: "irfan", LName: "pathan" },
+ CompanyName: "TCS",
+ Salary: 65000,
+ Designation: "Software Engineer",
+ Age: 25,
+ Expertise: ["Java","SQL"],
+ DOB: "1999-02-15",
+ Email: "irfan@tcs.com",
+ Contact: "1234567890"
+ },
+ {
+ Empid: 202,
+ Name: { FName: "zeeshan", LName: "tamboli" },
+ CompanyName: "Infosys",
+ Salary: 72000,
+ Designation: "System Analyst",
+ Age: 27,
+ Expertise: ["Python","MongoDB"],
+ DOB: "1997-06-10",
+ Email: "zeeshan@infosys.com",
+ Contact: "1234567891"
+ },
+ {
+ Empid: 203,
+ Name: { FName: "salim", LName: "shaikh" },
+ CompanyName: "Wipro",
+ Salary: 58000,
+ Designation: "Developer",
+ Age: 24,
+ Expertise: ["C++","DSA"],
+ DOB: "2000-01-05",
+ Email: "salim@wipro.com",
+ Contact: "1234567892"
+ },
+ {
+ Empid: 204,
+ Name: { FName: "vivek", LName: "patil" },
+ CompanyName: "Capgemini",
+ Salary: 69000,
+ Designation: "Backend Developer",
+ Age: 26,
+ Expertise: ["NodeJS","MongoDB"],
+ DOB: "1998-08-20",
+ Email: "vivek@capgemini.com",
+ Contact: "1234567893"
+ },
+ {
+ Empid: 205,
+ Name: { FName: "fuzail", LName: "shaikh" },
+ CompanyName: "IBM",
+ Salary: 85000,
+ Designation: "Senior Engineer",
+ Age: 30,
+ Expertise: ["Cloud","AWS"],
+ DOB: "1995-12-12",
+ Email: "fuzail@ibm.com",
+ Contact: "1234567894"
+ }
+ ])
+{
+acknowledged: true,
+insertedIds: {
+'0': ObjectId('69db87434e0d3822e478618b'),
+'1': ObjectId('69db87434e0d3822e478618c'),
+'2': ObjectId('69db87434e0d3822e478618d'),
+'3': ObjectId('69db87434e0d3822e478618e'),
+'4': ObjectId('69db87434e0d3822e478618f')
+}
+}
+
+Empdb> db.Employee.find().pretty()
+[
+{
+_id: ObjectId('69db87434e0d3822e478618b'),
+Empid: 201,
+Name: { FName: 'irfan', LName: 'pathan' },
+CompanyName: 'TCS',
+Salary: 65000,
+Designation: 'Software Engineer',
+Age: 25,
+Expertise: [ 'Java', 'SQL' ],
+DOB: '1999-02-15',
+Email: 'irfan@tcs.com',
+Contact: '1234567890'
+},
+{
+_id: ObjectId('69db87434e0d3822e478618c'),
+Empid: 202,
+Name: { FName: 'zeeshan', LName: 'tamboli' },
+CompanyName: 'Infosys',
+Salary: 72000,
+Designation: 'System Analyst',
+Age: 27,
+Expertise: [ 'Python', 'MongoDB' ],
+DOB: '1997-06-10',
+Email: 'zeeshan@infosys.com',
+Contact: '1234567891'
+},
+{
+_id: ObjectId('69db87434e0d3822e478618d'),
+Empid: 203,
+Name: { FName: 'salim', LName: 'shaikh' },
+CompanyName: 'Wipro',
+Salary: 58000,
+Designation: 'Developer',
+Age: 24,
+Expertise: [ 'C++', 'DSA' ],
+DOB: '2000-01-05',
+Email: 'salim@wipro.com',
+Contact: '1234567892'
+},
+{
+_id: ObjectId('69db87434e0d3822e478618e'),
+Empid: 204,
+Name: { FName: 'vivek', LName: 'patil' },
+CompanyName: 'Capgemini',
+Salary: 69000,
+Designation: 'Backend Developer',
+Age: 26,
+Expertise: [ 'NodeJS', 'MongoDB' ],
+DOB: '1998-08-20',
+Email: 'vivek@capgemini.com',
+Contact: '1234567893'
+},
+{
+_id: ObjectId('69db87434e0d3822e478618f'),
+Empid: 205,
+Name: { FName: 'fuzail', LName: 'shaikh' },
+CompanyName: 'IBM',
+Salary: 85000,
+Designation: 'Senior Engineer',
+Age: 30,
+Expertise: [ 'Cloud', 'AWS' ],
+DOB: '1995-12-12',
+Email: 'fuzail@ibm.com',
+Contact: '1234567894'
+}
+]
+
+Empdb> db.Employee.find({
+ Designation: "Software Engineer",
+ Salary: { $gt: 60000 }
+ })
+[
+{
+_id: ObjectId('69db87434e0d3822e478618b'),
+Empid: 201,
+Name: { FName: 'irfan', LName: 'pathan' },
+CompanyName: 'TCS',
+Salary: 65000,
+Designation: 'Software Engineer',
+Age: 25,
+Expertise: [ 'Java', 'SQL' ],
+DOB: '1999-02-15',
+Email: 'irfan@tcs.com',
+Contact: '1234567890'
+}
+]
+
+Empdb> db.Employee.find({
+ $or: [
+ { Age: { $lt: 27 } },
+ { Salary: { $gt: 90000 } }
+ ]
+ })
+[
+{
+_id: ObjectId('69db87434e0d3822e478618b'),
+Empid: 201,
+Name: { FName: 'irfan', LName: 'pathan' },
+CompanyName: 'TCS',
+Salary: 65000,
+Designation: 'Software Engineer',
+Age: 25,
+Expertise: [ 'Java', 'SQL' ],
+DOB: '1999-02-15',
+Email: 'irfan@tcs.com',
+Contact: '1234567890'
+},
+{
+_id: ObjectId('69db87434e0d3822e478618d'),
+Empid: 203,
+Name: { FName: 'salim', LName: 'shaikh' },
+CompanyName: 'Wipro',
+Salary: 58000,
+Designation: 'Developer',
+Age: 24,
+Expertise: [ 'C++', 'DSA' ],
+DOB: '2000-01-05',
+Email: 'salim@wipro.com',
+Contact: '1234567892'
+},
+{
+_id: ObjectId('69db87434e0d3822e478618e'),
+Empid: 204,
+Name: { FName: 'vivek', LName: 'patil' },
+CompanyName: 'Capgemini',
+Salary: 69000,
+Designation: 'Backend Developer',
+Age: 26,
+Expertise: [ 'NodeJS', 'MongoDB' ],
+DOB: '1998-08-20',
+Email: 'vivek@capgemini.com',
+Contact: '1234567893'
+}
+]
+
+Empdb> db.Employee.updateMany(
+ { CompanyName: "TCS" },
+ { $inc: { Salary: 10000 } }
+ )
+{
+acknowledged: true,
+insertedId: null,
+matchedCount: 1,
+modifiedCount: 1,
+upsertedCount: 0
+}
+
+Empdb> db.Employee.find(
+ { Designation: "Developer" },
+ { Empid: 1, Name: 1, _id: 0 }
+ )
+[ { Empid: 203, Name: { FName: 'salim', LName: 'shaikh' } } ]
+
+Empdb> db.Employee.find(
+ { Designation: { $ne: "Developer" } },
+ { Empid: 1, Name: 1, _id: 0 }
+ )
+[
+{ Empid: 201, Name: { FName: 'irfan', LName: 'pathan' } },
+{ Empid: 202, Name: { FName: 'zeeshan', LName: 'tamboli' } },
+{ Empid: 204, Name: { FName: 'vivek', LName: 'patil' } },
+{ Empid: 205, Name: { FName: 'fuzail', LName: 'shaikh' } }
+]
+
+Empdb> db.Employee.find(
+ { CompanyName: "Infosys" },
+ { Empid: 1, Name: 1, Designation: 1, _id: 0 }
+ )
+[
+{
+Empid: 202,
+Name: { FName: 'zeeshan', LName: 'tamboli' },
+Designation: 'System Analyst'
+}
+]
+
+Empdb> db.Employee.find({
+ Designation: { $in: ["Developer","Tester"] }
+ })
+[
+{
+_id: ObjectId('69db87434e0d3822e478618d'),
+Empid: 203,
+Name: { FName: 'salim', LName: 'shaikh' },
+CompanyName: 'Wipro',
+Salary: 58000,
+Designation: 'Developer',
+Age: 24,
+Expertise: [ 'C++', 'DSA' ],
+DOB: '2000-01-05',
+Email: 'salim@wipro.com',
+Contact: '1234567892'
+}
+]
+
+Empdb> db.Employee.deleteOne({ Age: { $lt: 30 } })
+{ acknowledged: true, deletedCount: 1 }
+Empdb> db.Employee.find({
+ $and: [
+ { Designation: { $ne: "Developer" } },
+ { Salary: { $lte: 60000 } }
+ ]
+ })
+
+Empdb> db.Employee.find({
+ Salary: { $not: { $gt: 60000 } }
+ })
+[
+{
+_id: ObjectId('69db87434e0d3822e478618d'),
+Empid: 203,
+Name: { FName: 'salim', LName: 'shaikh' },
+CompanyName: 'Wipro',
+Salary: 58000,
+Designation: 'Developer',
+Age: 24,
+Expertise: [ 'C++', 'DSA' ],
+DOB: '2000-01-05',
+Email: 'salim@wipro.com',
+Contact: '1234567892'
+}
+]
+Empdb>
