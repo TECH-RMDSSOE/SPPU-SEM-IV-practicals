@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Simple Calculator</title>
+    </head>
+    <body>
+        <h2>Simple Calculator</h2>
+        <form id="calculatorForm">
+            Number 1:
+            <input type="number" id="num1" required>
+            <br>
+            <br>
+            Number 2:
+            <input type="number" id="num2" required>
+            <br>
+            <br>
+            Operation:
+            <select id="operation" required>
+                <option value="+">Addition (+)</option>
+                <option value="-">Subtraction (-)</option>
+                <option value="*">Multiplication (*)</option>
+                <option value="/">Division (/)</option>
+            </select>
+            <br>
+            <br>
+            <button type="button" onclick="calculate()">Calculate</button>
+        </form>
+        <p id="result"></p>
+        <script>
+            // Functions for arithmetic operations
+            function add(a, b) { return a + b; }
+            function subtract(a, b) { return a - b; }
+            function multiply(a, b) { return a * b; }
+            function divide(a, b) {
+            if(b === 0) {
+            alert("Cannot divide by zero!");
+            return null;
+            }
+            return a / b;
+            }
+            function calculate() {
+            // Get input values
+            let num1 = parseFloat(document.getElementById("num1").value);
+            let num2 = parseFloat(document.getElementById("num2").value);
+            let operation = document.getElementById("operation").value;
+            let result;
+            // Perform operation using switch-case
+            switch(operation) {
+            case '+': result = add(num1, num2); break;
+            case '-': result = subtract(num1, num2); break;
+            case '*': result = multiply(num1, num2); break;
+            case '/': result = divide(num1, num2); break;
+            default: alert("Invalid operation"); return;
+            }
+            // Display result
+            if(result !== null) {
+            document.getElementById("result").textContent = "Result: " + result;
+            }
+            }
+        </script>
+    </body>
+</html>

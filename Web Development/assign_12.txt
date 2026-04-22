@@ -1,0 +1,14 @@
+<?php
+    // Create an array
+    $fruits = array("Apple", "Banana", "Mango", "Orange");
+
+    // Display array elements
+    echo "<h3>Fruits List:</h3>";
+
+    foreach ($fruits as $fruit) {
+        echo $fruit . "<br>";
+    }
+
+    // Display total number of elements
+    echo "<br>Total Fruits: " . count($fruits);
+?>

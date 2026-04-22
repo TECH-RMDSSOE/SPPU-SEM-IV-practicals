@@ -1,0 +1,12 @@
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Fetch data from form
+    $name = $_POST['name'];
+    $email = $_POST['email'];
+
+    // Display the data
+    echo "<h3>Entered Details:</h3>";
+    echo "Name: " . $name . "<br>";
+    echo "Email: " . $email;
+}
+?>

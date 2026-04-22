@@ -1,0 +1,17 @@
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    $str = $_POST['text'];
+
+    echo "<h3>Results:</h3>";
+
+    // Length of string
+    echo "Length: " . strlen($str) . "<br>";
+
+    // Reverse string
+    echo "Reverse: " . strrev($str) . "<br>";
+
+    // Substring (first 5 characters)
+    echo "Substring (first 5 chars): " . substr($str, 0, 5);
+}
+?>
